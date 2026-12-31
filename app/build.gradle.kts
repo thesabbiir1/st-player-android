@@ -12,8 +12,14 @@ android {
         applicationId = "com.stplayer.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
+
+        // Redmi Note 11 (Snapdragon 680) uses 64-bit ARM.
+        // Exclude x86 and 32-bit ARM libraries to reduce APK size.
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     buildTypes {
